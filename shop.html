@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop | Greyhollow Steelworks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+
+        <style>
+          .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+          .product-card{border:1px solid rgba(0,0,0,.12);border-radius:14px;overflow:hidden;background:#fff}
+          .product-card img{width:100%;height:170px;object-fit:cover;display:block}
+          .product-card .p-body{padding:12px}
+          .product-card .p-title{font-size:16px;font-weight:600;margin:0 0 6px}
+          .product-card .p-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+          .product-card .p-price{font-weight:700}
+          .product-card .p-tag{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid rgba(0,0,0,.12)}
+          .product-card .p-btn{display:inline-block;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.18);text-decoration:none;color:inherit}
+        </style>
+        
+</head>
+<body class="page-shop">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/img/GHSW.png" alt="Greyhollow Steelworks" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-name">Greyhollow Steelworks</span>
+        <span class="brand-tagline">Hard-use knives for real work.</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="is-active">Shop</a></li>
+        <li><a href="about.html">Story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="shell">
+      <h1>Shop knives</h1>
+      <p class="page-hero-text">
+        Current Greyhollow patterns available to order. When a run sells out, it goes into the archive.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell shop-layout">
+      <aside class="shop-filters">
+        <h2>Filter (static)</h2>
+        <div class="filter-group">
+          <p class="filter-label">Type</p>
+          <label><input type="checkbox" checked> Fixed blades</label>
+          <label><input type="checkbox" checked> Folders</label>
+        </div>
+        <div class="filter-group">
+          <p class="filter-label">Price</p>
+          <label><input type="radio" name="price"> Under $100</label>
+          <label><input type="radio" name="price" checked> $100–$200</label>
+          <label><input type="radio" name="price"> $200+</label>
+        </div>
+        <p class="filter-note">These controls are placeholders you can hook into a real store later.</p>
+      </aside>
+
+      <div class="shop-products">
+        <div class="product-grid">
+          <article class="product-card">
+            <h3 class="product-name">Graveborn Recon</h3>
+            <p class="product-type">Tactical fixed blade · 8.5&quot;</p>
+            <p class="product-price">$189</p>
+            <a href="product.html" class="btn ghost small">View details</a>
+          </article>
+          <article class="product-card">
+            <h3 class="product-name">Nightjaw Folder</h3>
+            <p class="product-type">EDC folder · 3.4&quot;</p>
+            <p class="product-price">$129</p>
+            <a href="product.html" class="btn ghost small">View details</a>
+          </article>
+          <article class="product-card">
+            <h3 class="product-name">Back Alley</h3>
+            <p class="product-type">Slim fixed · concealment rig</p>
+            <p class="product-price">$139</p>
+            <a href="product.html" class="btn ghost small">View details</a>
+          </article>
+          <article class="product-card">
+            <h3 class="product-name">Hollow Crown</h3>
+            <p class="product-type">Bowie · limited run</p>
+            <p class="product-price">$249</p>
+            <a href="product.html" class="btn ghost small">View details</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+        <section class="section">
+          <div class="container">
+            <h2 class="section-title">Shop</h2>
+            <div id="productGrid" class="product-grid"></div>
+          </div>
+        </section>
+        
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <p class="footer-brand">Greyhollow Steelworks</p>
+      <p class="footer-copy">Built small-batch with a focus on use, not hype.</p>
+    </div>
+    <div class="footer-links">
+      <a href="shop.html">Shop</a>
+      <a href="about.html">Story</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+    <script>
+      async function loadCJProducts(){
+        const grid = document.getElementById('productGrid');
+        if(!grid) return;
+        try{
+          const res = await fetch('cj-products.json', {cache:'no-store'});
+          if(!res.ok) throw new Error('Failed to load products');
+          const data = await res.json();
+          const products = (data && data.products) ? data.products : [];
+          grid.innerHTML = products.map(p => `
+            <article class="product-card">
+              <img src="${p.image || ''}" alt="${p.name || 'Product'}" loading="lazy">
+              <div class="p-body">
+                <h3 class="p-title">${p.name || ''}</h3>
+                <div class="p-meta">
+                  <div class="p-price">$${Number(p.price).toFixed(2)}</div>
+                  ${p.tag ? `<span class="p-tag">${p.tag}</span>` : ``}
+                </div>
+                <a class="p-btn" href="${p.link || '#'}" target="_blank" rel="noopener">View / Buy</a>
+              </div>
+            </article>
+          `).join('');
+        }catch(e){
+          grid.innerHTML = '<p style="opacity:.8">Products are temporarily unavailable.</p>';
+          console.error(e);
+        }
+      }
+      document.addEventListener('DOMContentLoaded', loadCJProducts);
+    </script>
+    
+</body>
+</html>
